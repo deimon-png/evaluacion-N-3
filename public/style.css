@@ -1,0 +1,235 @@
+/* --- ESTILO INSPIRADO EN GTA CON VIDEO --- */
+
+/* Importar una fuente sans-serif robusta similar a los menús de GTA */
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Oswald', sans-serif;
+    background-color: transparent; /* Importante: transparente para que se vea el video */
+    min-height: 100vh;
+    padding: 20px;
+    color: white;
+}
+
+/* --- ESTILOS DEL VIDEO DE FONDO --- */
+#videoGTA {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    z-index: -100; /* Manda el video al fondo */
+    background-size: cover;
+    background-position: center;
+    /* Oscurece el video y sube el contraste para que no tape el texto */
+    filter: brightness(0.4) contrast(1.2) saturate(1.2); 
+}
+
+.container {
+    max-width: 800px;
+    margin: 20px auto;
+    background: rgba(0, 0, 0, 0.85); /* Fondo casi negro y semi-transparente */
+    border: 3px solid white; /* Borde grueso y blanco */
+    border-radius: 0; /* Sin bordes redondeados */
+    padding: 20px;
+    box-shadow: 10px 10px 0px rgba(0,0,0,0.5); /* Sombra dura */
+}
+
+h1 {
+    color: #fff;
+    text-align: left;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 2.5rem;
+    letter-spacing: -1px;
+}
+
+.subtitulo {
+    text-align: left;
+    color: #ffc107; /* Amarillo/dorado GTA */
+    margin-bottom: 30px;
+    font-size: 1rem;
+    text-transform: uppercase;
+    font-weight: 400;
+    border-bottom: 2px solid white;
+    padding-bottom: 10px;
+}
+
+h2 {
+    text-transform: uppercase;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: #f0f0f0;
+}
+
+/* --- Formulario --- */
+.formulario {
+    display: flex;
+    gap: 0;
+    margin-bottom: 20px;
+    border: 2px solid white;
+}
+
+#nuevaTarea {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    border-radius: 0;
+    font-size: 18px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-family: 'Oswald', sans-serif;
+}
+
+#nuevaTarea:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+#nuevaTarea::placeholder {
+    color: #aaa;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+/* Botón Agregar */
+#btnAgregar {
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 0;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: all 0.1s ease;
+}
+
+#btnAgregar:hover {
+    background: #ffc107; /* Amarillo hover */
+    color: #000;
+}
+
+/* --- Mensajes de Error --- */
+.error-mensaje {
+    color: white;
+    background: #c62828;
+    padding: 10px;
+    border-radius: 0;
+    margin-bottom: 20px;
+    display: none;
+    font-size: 14px;
+    text-transform: uppercase;
+    border-left: 5px solid #fff;
+}
+
+/* --- Lista de Tareas --- */
+.lista-tareas {
+    list-style: none;
+    margin-top: 10px;
+}
+
+.lista-tareas li {
+    background: rgba(255, 255, 255, 0.05);
+    margin: 5px 0;
+    padding: 15px;
+    border-radius: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.2s;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-left: 5px solid #fff;
+}
+
+.lista-tareas li:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Tarea Completada */
+.lista-tareas li.completada {
+    opacity: 0.6;
+    background: rgba(0, 0, 0, 0.3);
+    border-left-color: #4caf50; /* Verde GTA */
+}
+
+.lista-tareas li.completada .texto-tarea {
+    text-decoration: line-through;
+    color: #888;
+}
+
+.texto-tarea {
+    flex: 1;
+    font-size: 18px;
+    word-break: break-word;
+    text-transform: uppercase;
+    font-weight: 400;
+}
+
+/* --- Botones de Acción --- */
+.acciones {
+    display: flex;
+    gap: 5px;
+}
+
+.acciones button {
+    border-radius: 0;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 8px 15px;
+    font-size: 12px;
+    border: 1px solid rgba(255,255,255,0.3);
+    cursor: pointer;
+}
+
+/* Botón Completar (Verde) */
+.btn-completar {
+    background: #2e7d32;
+    color: white;
+}
+
+.btn-completar:hover {
+    background: #4caf50;
+}
+
+/* Botón Eliminar (Rojo) */
+.btn-eliminar {
+    background: #b71c1c;
+    color: white;
+}
+
+.btn-eliminar:hover {
+    background: #f44336;
+}
+
+/* Botón Editar (Naranja) */
+.btn-editar {
+    background: #ed8936;
+    color: white;
+}
+
+.btn-editar:hover {
+    background: #dd6b20;
+}
+
+/* Estado Cargando */
+.cargando {
+    text-align: center;
+    color: #ffc107;
+    font-style: normal;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 20px;
+}

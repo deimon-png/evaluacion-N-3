@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestor de Tareas Colaborativas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <video autoplay muted loop id="videoGTA">
+        <source src="gta.mp4.mp4" type="video/mp4">
+    </video>
+
+    <div class="container">
+        <h1>📋 Gestor de Tareas Colaborativas</h1>
+        <p class="subtitulo">Backend integrado con Node.js + Express</p>
+
+        <div class="formulario">
+            <input type="text" id="nuevaTarea" placeholder="Escribe una nueva tarea..." maxlength="100">
+            <button id="btnAgregar">➕ Agregar Tarea</button>
+        </div>
+
+        <div id="mensajeError" class="error-mensaje"></div>
+
+        <h2>Mis Tareas</h2>
+        <ul id="listaTareas" class="lista-tareas">
+            <li class="cargando">Cargando tareas...</li>
+        </ul>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
