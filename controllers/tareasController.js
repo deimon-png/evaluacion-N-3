@@ -10,8 +10,28 @@ let nextId = 4;
 const TareasService = require('../services/tareasService');
 
 // GET /tareas - Listar todas las tareas
+// GET /tareas - Listar todas las tareas (con filtro opcional)
 const getTareas = (req, res) => {
-    res.status(200).json(tareas);
+    // Leer el parámetro de búsqueda desde la URL
+    const { descripcion } = req.query;
+
+    let tareasFiltradas = tareas; // Empezamos con todas las tareas
+
+    // Aplicar filtro solo si el parámetro viene y no está vacío
+    if (descripcion && descripcion.trim() !== '') {
+        const busqueda = descripcion.trim().toLowerCase();
+        // Filtramos las tareas que contengan el texto buscado
+        tareasFiltradas = tareas.filter(t =>
+            t.descripcion.toLowerCase().includes(busqueda)
+        );
+    }
+
+    // Retornamos las tareas (todas o las filtradas)
+    res.status(200).json({
+        ok: true,
+        total: tareasFiltradas.length,
+        tareas: tareasFiltradas
+    });
 };
 
 // POST /tareas - Agregar nueva tarea
