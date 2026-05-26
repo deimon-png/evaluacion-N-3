@@ -17,12 +17,19 @@ function mostrarError(mensaje) {
 }
 
 // Cargar tareas desde el backend
+// Cargar tareas desde el backend
 async function cargarTareas() {
     try {
         const response = await fetch(API_URL);
         if (!response.ok) throw new Error(`Error del servidor: ${response.status}`);
-        const tareas = await response.json();
-        renderizarTareas(tareas);
+        
+        // Ahora guardamos la respuesta como "data" (un objeto completo)
+        const data = await response.json();
+        
+        // Le pasamos a la maqueta SOLO la parte que contiene el arreglo de tareas (data.tareas)
+        // Agregamos "|| data" por si acaso el backend devuelve el arreglo directo
+        renderizarTareas(data.tareas || data);
+        
     } catch (error) {
         mostrarError('Error al cargar tareas: ' + error.message);
     }
