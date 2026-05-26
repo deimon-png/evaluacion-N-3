@@ -1,20 +1,21 @@
 const express = require('express');
 const router = express.Router();
-const { validarTarea } = require('../middlewares/validationMiddleware');
 const { getTareas, createTarea, completarTarea, deleteTarea, editarTarea } = require('../controllers/tareasController');
 
-// PATCH /tareas/:id
-router.patch('/:id', editarTarea);
-// GET /tareas
+// Importamos el candado de seguridad
+const { verificarApiKey } = require('../middlewares/authMiddleware');
+
+// ==========================================
+// RUTAS PÚBLICAS (No requieren llave)
+// ==========================================
 router.get('/', getTareas);
 
-// POST /tareas (con middleware de validación)
-router.post('/', createTarea);
-
-// PUT /tareas/:id
-router.put('/:id', completarTarea);
-
-// DELETE /tareas/:id
-router.delete('/:id', deleteTarea);
+// ==========================================
+// RUTAS PROTEGIDAS (Requieren llave)
+// ==========================================
+router.post('/', verificarApiKey, createTarea);
+router.put('/:id', verificarApiKey, completarTarea);
+router.patch('/:id', verificarApiKey, editarTarea);
+router.delete('/:id', verificarApiKey, deleteTarea);
 
 module.exports = router;
