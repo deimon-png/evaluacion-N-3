@@ -53,46 +53,27 @@ proyecto-gestor-tareas/
 
 ## Endpoints REST
 
-| Método | Ruta           | Descripción                  | Código éxito |
-|--------|----------------|------------------------------|--------------|
-| GET    | /tareas        | Listar todas las tareas      | 200          |
-| POST   | /tareas        | Crear nueva tarea            | 201          |
-| PUT    | /tareas/:id    | Marcar tarea como completada | 200          |
-| DELETE | /tareas/:id    | Eliminar tarea               | 200          |
-
-### Ejemplos con curl / Postman
-
-**GET /tareas**
-```
-GET http://localhost:3000/tareas
-```
-
-**POST /tareas**
-```
-POST http://localhost:3000/tareas
-Content-Type: application/json
-
-{ "descripcion": "Nueva tarea de prueba" }
-```
-
-**PUT /tareas/1**
-```
-PUT http://localhost:3000/tareas/1
-```
-
-**DELETE /tareas/1**
-```
-DELETE http://localhost:3000/tareas/1
-```
+| Método | Ruta                   | Descripción                    | Auth requerida |
+|--------|------------------------|--------------------------------|----------------|
+| GET    | `/tareas`              | Listar todas las tareas        | No             |
+| GET    | `/tareas?descripcion=` | Buscar tarea por descripción   | No             |
+| POST   | `/tareas`              | Crear nueva tarea              | 🔒 API Key    |
+| PUT    | `/tareas/:id`          | Marcar tarea como completada   | 🔒 API Key    |
+| PATCH  | `/tareas/:id`          | Editar tarea                   | 🔒 API Key    |
+| DELETE | `/tareas/:id`          | Eliminar tarea                 | 🔒 API Key    |
 
 ---
 
-## Validaciones
+## Seguridad
 
-- La descripción no puede estar vacía ni contener solo espacios.
-- La descripción no puede superar los 100 caracteres.
-- Si la tarea no existe, se retorna `404`.
-- Errores del servidor retornan `500` con mensaje descriptivo.
+### API Key
+Los endpoints de escritura (POST, PUT, PATCH, DELETE) están protegidos y requieren enviar el siguiente header en la petición:
+`x-api-key: eval-s12-2024`
+
+Si el cliente no envía este header o es incorrecto, el servidor bloquea el acceso respondiendo con un status `401 Unauthorized`.
+
+### HTTPS
+HTTPS (Hypertext Transfer Protocol Secure) es la versión segura del protocolo HTTP, ya que utiliza cifrado TLS/SSL. Su función es encriptar los datos que viajan entre el cliente y el servidor, impidiendo que intermediarios maliciosos puedan leer o modificar la información (ataques Man-in-the-Middle). En un entorno de producción es obligatorio utilizarlo, especialmente para proteger el envío de contraseñas, datos personales y, en el caso de nuestra API, para evitar que alguien intercepte nuestra API Key.
 
 ## Middlewares
 
